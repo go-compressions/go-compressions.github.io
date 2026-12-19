@@ -32,7 +32,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "lzo"
   accel = "LZO1X compressor and decoder + lzop (.lzo) container reader and writer"
   kind = "codec"
-  result = "written from a published prose description of the bytestream, because liblzo2 is GPL-2.0 and this is BSD-3-Clause: no liblzo2 code was read, ported or adapted. v0.5.0 compresses as well as decompresses: Compress is an LZO1X-1 block compressor (valid output, not byte-identical to liblzo2) and NewWriter writes the lzop container, which U-Boot reads for uImage IH_COMP=lzo. v0.4.0 added DecodeBlock, about 1.7x liblzo2 single-core, now the LZO decoder behind btrfs and squashfs. Bounds input-driven allocations: output is capped at DefaultMaxOutput (1 GiB), with LZO1X's 255:1 expansion as the structural limit, and an excess is ErrTooLarge."
+  result = "written from a published prose description of the bytestream, because liblzo2 is GPL-2.0 and this is BSD-3-Clause: no liblzo2 code was read, ported or adapted. v0.5.0 compresses as well as decompresses: Compress is an LZO1X-1 block compressor (valid output, not byte-identical to liblzo2) and NewWriter writes the lzop container, which U-Boot reads for uImage IH_COMP=lzo. v0.4.0 added DecodeBlock, about 1.7x liblzo2 single-core on text, now the LZO decoder behind btrfs and squashfs. Bounds input-driven allocations per API: Decompress refuses n above DefaultMaxOutput (1 GiB) with ErrTooLarge and n above 255x the input with ErrCorrupt; NewReader has no total cap but bounds each block (64 MiB, or an expansion above 255:1, is ErrHeader)."
 [[params.repos]]
   name = "adc"
   accel = "Apple Data Compression (ADC) decoder"
