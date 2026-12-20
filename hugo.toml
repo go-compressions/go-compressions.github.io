@@ -22,7 +22,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "bzip2"
   accel = "bzip2 ENCODER (NewWriter)"
   kind = "codec"
-  result = "the half the standard library does not have — compress/bzip2 only reads. Every archive the tests produce is read back by two decoders this project did not write: compress/bzip2, and the reference bzip2 binary under `bzip2 -t`, which verifies rather than merely parses. Named honestly: 13 123 bytes where `bzip2 -9` writes 11 526 (+13.9%)."
+  result = "the half the standard library does not have — compress/bzip2 only reads. Every archive the tests produce is read back by two decoders this project did not write: compress/bzip2, and the reference bzip2 binary under `bzip2 -t`, which verifies rather than merely parses. v0.2.1 sorts blocks in linear time and compresses 2.04x faster than v0.2.0 on a 23.6 MB Go binary and 3.05x on a 17.0 MB text tar (faster than `bzip2 -9` on every input measured except the binary, at 0.964 of its speed; one core of an AMD Ryzen 9 7950X, Go 1.27.5, 7 interleaved rounds, bzip2 1.0.8). Named honestly: the faster encoder is not smaller. Output is +2.8% on the binary, +5.6% on the tar and +2.7% on 100 KiB of text and +13.9% on 106 KB of English-like text (13 123 bytes where `bzip2 -9` writes 11 526) against `bzip2 -9`, because it writes two Huffman tables per block where bzip2 may use six."
 [[params.repos]]
   name = "lzip"
   accel = "lzip (.lz) reader"
@@ -32,7 +32,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "lzo"
   accel = "LZO1X compressor and decoder + lzop (.lzo) container reader and writer"
   kind = "codec"
-  result = "written from a published prose description of the bytestream, because liblzo2 is GPL-2.0 and this is BSD-3-Clause: no liblzo2 code was read, ported or adapted. v0.5.0 compresses as well as decompresses: Compress is an LZO1X-1 block compressor (valid output, not byte-identical to liblzo2) and NewWriter writes the lzop container, which U-Boot reads for uImage IH_COMP=lzo. v0.4.0 added DecodeBlock, about 1.7x liblzo2 single-core on text, now the LZO decoder behind btrfs and squashfs. Bounds input-driven allocations per API: Decompress refuses n above DefaultMaxOutput (1 GiB) with ErrTooLarge and n above 255x the input with ErrCorrupt; NewReader has no total cap but bounds each block (above 64 MiB, or an expansion above 255:1, is ErrHeader)."
+  result = "written from a published prose description of the bytestream, because liblzo2 is GPL-2.0 and this is BSD-3-Clause: no liblzo2 code was read, ported or adapted. v0.5.1 reads lzop files 2.5x faster on an executable (30.3 to 12.2 ms) and 2.3x on Go sources (42.6 to 18.4 ms), in library on one core of a Ryzen 9 7950X, and writes an executable 1.20x faster (52.7 to 43.8 ms) with Go-source output 1.8% larger; compressed bytes differ from v0.5.0 but stay valid LZO1X. v0.5.0 compresses as well as decompresses: Compress is an LZO1X-1 block compressor (valid output, not byte-identical to liblzo2) and NewWriter writes the lzop container, which U-Boot reads for uImage IH_COMP=lzo. v0.4.0 added DecodeBlock, about 1.7x liblzo2 single-core on text, now the LZO decoder behind btrfs and squashfs. Bounds input-driven allocations per API: Decompress refuses n above DefaultMaxOutput (1 GiB) with ErrTooLarge and n above 255x the input with ErrCorrupt; NewReader has no total cap but bounds each block (above 64 MiB, or an expansion above 255:1, is ErrHeader)."
 [[params.repos]]
   name = "adc"
   accel = "Apple Data Compression (ADC) decoder"
