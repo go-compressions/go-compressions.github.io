@@ -68,11 +68,11 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   result = "single static-binary CLI over lzfse — stdin/stdout by default, optional -v summary (ratio + timing). Pure Go, no C toolchain."
 [[params.repos]]
   name = "deflate"
-  accel = "DEFLATE / RFC 1951 codec (Deflate / Inflate, Writer / Reader)"
+  accel = "DEFLATE / RFC 1951 codec (Deflate / Inflate, Writer / Reader) and zlib / RFC 1950 reader"
   kind = "codec"
   type = "lib"
   arch = "match extension via matchlen (SIMD common-prefix kernel)"
-  result = "bidirectionally wire-compatible with the standard library's compress/flate — flate decodes every stream our Writer produces and we decode every stream flate.NewWriter produces (differential-fuzzed both ways). All three block types (stored / fixed / dynamic Huffman), 32 KiB sliding window, typed errors on every malformed-input path. The LZ77 parse delegates match extension to matchlen's SIMD common-prefix kernel. Correctness-first: competitive encode on text, libdeflate-style table decoding in both Inflate (2.5 to 3 times klauspost/compress) and, since v0.3.0, the streaming NewReader (streaming speed not yet measured). Bounds input-driven allocations: NewReader buffers a bounded amount whatever the stream says, and Inflate stops at DefaultMaxOutput (1 GiB) with ErrTooLarge; InflateLimit sets another."
+  result = "bidirectionally wire-compatible with the standard library's compress/flate — flate decodes every stream our Writer produces and we decode every stream flate.NewWriter produces (differential-fuzzed both ways). All three block types (stored / fixed / dynamic Huffman), 32 KiB sliding window, typed errors on every malformed-input path. The LZ77 parse delegates match extension to matchlen's SIMD common-prefix kernel. Correctness-first: competitive encode on text, libdeflate-style table decoding in both Inflate (2.5 to 3 times klauspost/compress) and the streaming NewReader. Since v0.4.0 a zlib subpackage (RFC 1950, the reading half of compress/zlib's API): with Reset, both readers decode many small streams about twice as fast as compress/flate and compress/zlib, slightly ahead of C zlib, with 0 allocations per stream (0.72× on highly repetitive data). Bounds input-driven allocations: NewReader buffers a bounded amount whatever the stream says, and Inflate stops at DefaultMaxOutput (1 GiB) with ErrTooLarge; InflateLimit sets another."
 [[params.repos]]
   name = "xz"
   accel = "xz / LZMA2 / lzma-alone DECODER + lzma-alone (.lzma) encoder"
