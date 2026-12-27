@@ -20,9 +20,9 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   result = "the LZW the standard library's compress/lzw cannot read, because .Z has its own header and a code width that grows. Eight .Z streams are committed, each verified to round-trip through the reference tool, and the corpus asserts its own premise: that some stream actually widened and some did not, since a corpus that never widens tests nothing. What the reader holds does not depend on the stream; its expansion is documented, and a caller that collects everything should cap it with io.LimitReader."
 [[params.repos]]
   name = "bzip2"
-  accel = "bzip2 ENCODER (NewWriter)"
+  accel = "bzip2 encoder and decoder, one or several cores (NewWriter / NewReader)"
   kind = "codec"
-  result = "the half the standard library does not have — compress/bzip2 only reads. Every archive the tests produce is read back by two decoders this project did not write: compress/bzip2, and the reference bzip2 binary under `bzip2 -t`, which verifies rather than merely parses. v0.2.1 sorts blocks in linear time and compresses 2.04x faster than v0.2.0 on a 23.6 MB Go binary and 3.05x on a 17.0 MB text tar (faster than `bzip2 -9` on every input measured except the binary, at 0.964 of its speed; one core of an AMD Ryzen 9 7950X, Go 1.27.5, 7 interleaved rounds, bzip2 1.0.8). Named honestly: the faster encoder is not smaller. Output is +2.8% on the binary, +5.6% on the tar and +2.7% on 100 KiB of text and +13.9% on 106 KB of English-like text (13 123 bytes where `bzip2 -9` writes 11 526) against `bzip2 -9`, because it writes two Huffman tables per block where bzip2 may use six."
+  result = "compress/bzip2 only reads, on one core; this package writes too, and uses several cores both ways. Decoding is 1.9x faster than compress/bzip2 on a 17.3 MB Go binary and 1.6x on a text tar (one core of an AMD Ryzen 9 7950X, Go 1.27.5). Encoding is 1.5x faster than `bzip2 -9` 1.0.8 on a 33.6 MB text tar but slower on the Go binary, at 0.87 of its speed (one core of an AMD EPYC 7702). Output is +0.02% on the binary and +0.93% on the tar against `bzip2 -9`. What the encoder writes is read back by two decoders this project did not write, compress/bzip2 and the reference bzip2 binary. v0.5.0 adds WithSingleStream, which accepts one stream and refuses whatever follows it, for formats whose other readers stop there."
 [[params.repos]]
   name = "lzip"
   accel = "lzip (.lz) reader"
@@ -40,11 +40,11 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   result = "the UDCO flavour of a UDIF disk image. The fixtures come off streams Apple wrote — `hdiutil convert -format UDCO` — with the ADC run lifted out of the resulting blkx table, so nothing here is checked against an encoder of ours. Bounds input-driven allocations: Decompress is capped at DefaultMaxOutput (1 GiB), DecompressLimit sets another, and an excess is ErrTooLarge."
 [[params.repos]]
   name = "lz4"
-  accel = "LZ4 block + standard .lz4 frame codec (CompressBlock / CompressFrame, v0.7.0)"
+  accel = "LZ4 block + standard .lz4 frame codec (CompressBlock / CompressFrame)"
   kind = "codec"
   type = "lib"
   arch = "SIMD on all 6 arches (match extension via matchlen)"
-  result = "wire-compatible with pierrec/lz4 — beats it on compression ratio (text ~4.6% smaller) and now decodes at parity with its hand-written arm64-asm decoder (~1.0-1.4x on real files, beating it on ooffice/sao); honestly slower on encode speed. v0.5.1 adds DecodeBlock: allocation-free, with an asm fast path on amd64 and arm64, ahead of liblz4 on arm64, and the single LZ4 decoder used by go-filesystems/zfs and squashfs. Match extension delegates to matchlen's SIMD common-prefix kernel. Bounds input-driven allocations: block output stops at DefaultMaxOutput (1 GiB, ErrTooLarge) and Apple frame sizes at DefaultMaxBlock (16 MiB); DecompressBlockLimit, DecompressAppleLimit and DecompressAppleStreamLimit set other ceilings."
+  result = "wire-compatible with pierrec/lz4 — beats it on compression ratio (text ~4.6% smaller) and now decodes at parity with its hand-written arm64-asm decoder (~1.0-1.4x on real files, beating it on ooffice/sao); honestly slower on encode speed. v0.5.1 adds DecodeBlock: allocation-free, with an asm fast path on amd64 and arm64, ahead of liblz4 on arm64, and the single LZ4 decoder used by go-filesystems/zfs and squashfs. Match extension delegates to matchlen's SIMD common-prefix kernel. Bounds input-driven allocations: block output stops at DefaultMaxOutput (1 GiB, ErrTooLarge) and Apple frame sizes at DefaultMaxBlock (16 MiB); DecompressBlockLimit, DecompressAppleLimit and DecompressAppleStreamLimit set other ceilings. v0.8.0 adds DecompressOneFrame, which reads the first standard frame and hands back the bytes after it, for formats that hold a single frame."
 [[params.repos]]
   name = "lz4c"
   accel = "LZ4 CLI (compress / decompress)"
