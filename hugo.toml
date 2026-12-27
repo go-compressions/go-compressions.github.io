@@ -22,7 +22,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "bzip2"
   accel = "bzip2 encoder and decoder, one or several cores (NewWriter / NewReader)"
   kind = "codec"
-  result = "compress/bzip2 only reads, on one core; this package writes too, and uses several cores both ways. Decoding is 1.9x faster than compress/bzip2 on a 17.3 MB Go binary and 1.6x on a text tar (one core of an AMD Ryzen 9 7950X, Go 1.27.5). Encoding is 1.5x faster than `bzip2 -9` 1.0.8 on a 33.6 MB text tar but slower on the Go binary, at 0.87 of its speed (one core of an AMD EPYC 7702). Output is +0.02% on the binary and +0.93% on the tar against `bzip2 -9`. Every archive the tests produce is read back by compress/bzip2 and by the reference bzip2 binary. v0.5.0 adds WithSingleStream, which accepts one stream and refuses whatever follows it, for formats whose other readers stop there."
+  result = "compress/bzip2 only reads, on one core; this package writes too, and uses several cores both ways. Decoding is 1.9x faster than compress/bzip2 on a 17.3 MB Go binary and 1.6x on a text tar (one core of an AMD Ryzen 9 7950X, Go 1.27.5). Encoding is 1.5x faster than `bzip2 -9` 1.0.8 on a 33.6 MB text tar but slower on the Go binary, at 0.87 of its speed (one core of an AMD EPYC 7702). Output is +0.02% on the binary and +0.93% on the tar against `bzip2 -9`. What the encoder writes is read back by two decoders this project did not write, compress/bzip2 and the reference bzip2 binary. v0.5.0 adds WithSingleStream, which accepts one stream and refuses whatever follows it, for formats whose other readers stop there."
 [[params.repos]]
   name = "lzip"
   accel = "lzip (.lz) reader"
